@@ -15,9 +15,9 @@
       --text: #f8fafc;
       --muted: #94a3b8;
       --accent: #3b82f6;
-      --accent-hover: #2563eb;
       --green: #22c55e;
       --red: #ef4444;
+      --amber: #f59e0b;
       --border: #334155;
     }
     * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
@@ -30,18 +30,18 @@
       margin-inline: auto;
       padding-bottom: 32px;
     }
-    header {
-      text-align: center;
-      margin-bottom: 12px;
-    }
-    header h1 {
-      font-size: 1.25rem;
-      margin: 0 0 2px 0;
-    }
-    header p {
-      font-size: 0.8rem;
+    header { text-align: center; margin-bottom: 10px; }
+    header h1 { font-size: 1.25rem; margin: 0 0 2px 0; }
+    header p { font-size: 0.8rem; color: var(--muted); margin: 0; }
+    .sync-badge {
+      display: inline-block;
+      margin-top: 6px;
+      font-size: 0.75rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--border);
       color: var(--muted);
-      margin: 0;
     }
     .card {
       background: var(--card);
@@ -57,24 +57,9 @@
       text-transform: uppercase;
       letter-spacing: 0.5px;
     }
-    .dolar-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .radio-group {
-      display: flex;
-      gap: 10px;
-      align-items: center;
-    }
-    .radio-group label {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      font-size: 0.9rem;
-      cursor: pointer;
-    }
+    .dolar-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .radio-group { display: flex; gap: 10px; align-items: center; }
+    .radio-group label { display: flex; align-items: center; gap: 4px; font-size: 0.9rem; cursor: pointer; }
     .dolar-input {
       width: 100px;
       padding: 8px;
@@ -94,17 +79,8 @@
       font-size: 0.85rem;
       cursor: pointer;
     }
-    .estado-dolar {
-      font-size: 0.78rem;
-      margin-top: 6px;
-      color: var(--muted);
-    }
-    .tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
+    .estado-dolar { font-size: 0.78rem; margin-top: 6px; color: var(--muted); }
+    .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
     .tab-btn {
       padding: 12px;
       border-radius: 10px;
@@ -115,27 +91,12 @@
       font-size: 0.95rem;
       cursor: pointer;
     }
-    .tab-btn.active {
-      background: var(--accent);
-      color: #fff;
-      border-color: var(--accent);
-    }
+    .tab-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
     .tab-content { display: none; }
     .tab-content.active { display: block; }
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-    .field label {
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .field { display: flex; flex-direction: column; gap: 4px; }
+    .field label { font-size: 0.78rem; color: var(--muted); }
     .field input {
       width: 100%;
       padding: 9px 10px;
@@ -163,31 +124,17 @@
       padding: 10px;
       border: 1px solid var(--border);
       border-radius: 10px;
-      background: transparent;
+      background: var(--card-alt);
       color: var(--text);
       font-size: 0.9rem;
+      font-weight: 600;
       cursor: pointer;
       margin-top: 10px;
     }
-    .res-line {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.9rem;
-      margin-bottom: 6px;
-    }
-    .divider {
-      border: none;
-      border-top: 1px solid var(--border);
-      margin: 10px 0;
-    }
-    .res-total {
-      font-size: 1.05rem;
-      font-weight: 700;
-    }
-    .res-ganancia {
-      color: var(--green);
-      font-weight: 600;
-    }
+    .res-line { display: flex; justify-content: space-between; font-size: 0.9rem; margin-bottom: 6px; }
+    .divider { border: none; border-top: 1px solid var(--border); margin: 10px 0; }
+    .res-total { font-size: 1.05rem; font-weight: 700; }
+    .res-ganancia { color: var(--green); font-weight: 600; }
     .res-final {
       text-align: center;
       background: rgba(59, 130, 246, 0.15);
@@ -219,6 +166,7 @@
   <header>
     <h1>Calculadora DTF - AB Laser</h1>
     <p>Costos en USD convertidos a Pesos (ARS)</p>
+    <div id="syncBadge" class="sync-badge">☁️ Sincronizando...</div>
   </header>
 
   <!-- DÓLAR COMPARTIDO -->
@@ -229,7 +177,7 @@
         <label><input type="radio" name="tipoDolar" value="oficial" onchange="actualizarDolar()"> Oficial</label>
         <label><input type="radio" name="tipoDolar" value="blue" checked onchange="actualizarDolar()"> Blue</label>
       </div>
-      <input type="number" step="0.01" id="cotizacionDolar" class="dolar-input" value="1200" oninput="guardarYCalcular()" />
+      <input type="number" step="0.01" id="cotizacionDolar" class="dolar-input" value="1200" oninput="calcular('uv'); calcular('textil');" />
       <button class="btn-small" onclick="actualizarDolar()">🔄 Actualizar</button>
     </div>
     <div id="estadoDolar" class="estado-dolar">Consultando cotización...</div>
@@ -253,7 +201,7 @@
       <button class="btn-primary" style="margin-top:12px;" onclick="calcular('uv')">⚡ CALCULAR PRECIO</button>
     </div>
 
-    <div class="card" id="res-uv">
+    <div class="card">
       <h2>Resultados en Pesos (ARS)</h2>
       <div class="res-line"><span>Costo Film UV:</span><span id="uv_r_film">$ 0.00</span></div>
       <div class="res-line"><span>Costo Tintas (CMYK + W):</span><span id="uv_r_tintas">$ 0.00</span></div>
@@ -288,7 +236,7 @@
         <div class="field"><label>Blanco (ml/m)</label><input type="number" step="0.1" id="uv_ml_blanco" value="14"></div>
         <div class="field"><label>Barniz (ml/m)</label><input type="number" step="0.1" id="uv_ml_extra" value="6"></div>
       </div>
-      <button class="btn-secondary" onclick="guardarTodo()">💾 Guardar precios en el celular</button>
+      <button class="btn-secondary" onclick="guardarEnNube()">☁️ Guardar y sincronizar todos los precios</button>
     </div>
   </div>
 
@@ -304,7 +252,7 @@
       <button class="btn-primary" style="margin-top:12px;" onclick="calcular('textil')">⚡ CALCULAR PRECIO</button>
     </div>
 
-    <div class="card" id="res-textil">
+    <div class="card">
       <h2>Resultados en Pesos (ARS)</h2>
       <div class="res-line"><span>Costo Film Textil:</span><span id="textil_r_film">$ 0.00</span></div>
       <div class="res-line"><span>Costo Tintas (CMYK + W1/W2):</span><span id="textil_r_tintas">$ 0.00</span></div>
@@ -340,14 +288,18 @@
         <div class="field"><label>CMYK total (ml/m)</label><input type="number" step="0.1" id="textil_ml_color" value="8"></div>
         <div class="field"><label>Blanco (ml/m)</label><input type="number" step="0.1" id="textil_ml_blanco" value="14"></div>
       </div>
-      <button class="btn-secondary" onclick="guardarTodo()">💾 Guardar precios en el celular</button>
+      <button class="btn-secondary" onclick="guardarEnNube()">☁️ Guardar y sincronizar todos los precios</button>
     </div>
   </div>
 
-  <div id="toast" class="toast">Precios guardados ✓</div>
+  <div id="toast" class="toast">Sincronizado en la nube ✓</div>
 
   <script>
-    const STORAGE_KEY = "ablaser_calc_dtf_v1";
+    // PEGÁ ACÁ TU URL DE FIREBASE (sin barra al final)
+    const FIREBASE_URL = "https://calculadora-dtf-ablaser-default-rtdb.firebaseio.com/";
+    const NUBE_ENDPOINT = `${FIREBASE_URL.replace(/\/$/, "")}/precios_dtf.json`;
+    const STORAGE_KEY = "ablaser_calc_dtf_v2";
+
     const CAMPOS = [
       "uv_c","uv_m","uv_y","uv_k","uv_w","uv_extra","uv_film_precio","uv_film_metros","uv_ml_color","uv_ml_blanco","uv_ml_extra","uv_cm","uv_ganancia","uv_merma",
       "textil_c","textil_m","textil_y","textil_k","textil_w","textil_extra","textil_film_precio","textil_film_metros","textil_polvo_kg","textil_g_polvo","textil_ml_color","textil_ml_blanco","textil_cm","textil_ganancia","textil_merma",
@@ -361,6 +313,20 @@
     function val(id) {
       const n = parseFloat(document.getElementById(id).value.replace(",", "."));
       return isNaN(n) ? 0 : n;
+    }
+
+    function setSyncBadge(texto, color) {
+      const b = document.getElementById("syncBadge");
+      b.textContent = texto;
+      b.style.color = color;
+    }
+
+    function mostrarToast(texto, color = "#16a34a") {
+      const t = document.getElementById("toast");
+      t.textContent = texto;
+      t.style.background = color;
+      t.style.display = "block";
+      setTimeout(() => t.style.display = "none", 2200);
     }
 
     function cambiarTab(nombre, btn) {
@@ -415,40 +381,87 @@
       document.getElementById(tipo + "_r_final").textContent = fmt(final);
     }
 
-    function guardarTodo(silencioso = false) {
+    function obtenerDatosPantalla() {
       const data = {
-        tipoDolar: document.querySelector('input[name="tipoDolar"]:checked').value
+        tipoDolar: document.querySelector('input[name="tipoDolar"]:checked').value,
+        actualizado: new Date().toISOString()
       };
       CAMPOS.forEach(id => {
         data[id] = document.getElementById(id).value;
       });
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      return data;
+    }
+
+    function aplicarDatosPantalla(data) {
+      if (!data) return;
+      CAMPOS.forEach(id => {
+        if (data[id] !== undefined) document.getElementById(id).value = data[id];
+      });
+      if (data.tipoDolar) {
+        const r = document.querySelector(`input[name="tipoDolar"][value="${data.tipoDolar}"]`);
+        if (r) r.checked = true;
+      }
       calcular("uv");
       calcular("textil");
-      if (!silencioso) {
-        const t = document.getElementById("toast");
-        t.style.display = "block";
-        setTimeout(() => t.style.display = "none", 1800);
+    }
+
+    function guardarLocal(data) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    }
+
+    function cargarLocal() {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return;
+      try {
+        aplicarDatosPantalla(JSON.parse(raw));
+      } catch (e) {}
+    }
+
+    async function cargarDesdeNube() {
+      if (FIREBASE_URL.includes("TU-PROYECTO")) {
+        setSyncBadge("⚠️ Falta configurar URL de Firebase", "#f59e0b");
+        return;
+      }
+      try {
+        const resp = await fetch(NUBE_ENDPOINT);
+        if (!resp.ok) throw new Error("Error de red");
+        const data = await resp.json();
+        if (data) {
+          aplicarDatosPantalla(data);
+          guardarLocal(data);
+          setSyncBadge("☁️ Sincronizado con Firebase", "#22c55e");
+        } else {
+          setSyncBadge("☁️ Nube lista (tocá Guardar para subir)", "#94a3b8");
+        }
+      } catch (e) {
+        setSyncBadge("📴 Sin conexión (usando copia local)", "#ef4444");
       }
     }
 
-    function guardarYCalcular() {
-      guardarTodo(true);
-    }
+    async function guardarEnNube() {
+      const data = obtenerDatosPantalla();
+      guardarLocal(data);
+      calcular("uv");
+      calcular("textil");
 
-    function cargarTodo() {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) {
-        try {
-          const data = JSON.parse(raw);
-          CAMPOS.forEach(id => {
-            if (data[id] !== undefined) document.getElementById(id).value = data[id];
-          });
-          if (data.tipoDolar) {
-            const r = document.querySelector(`input[name="tipoDolar"][value="${data.tipoDolar}"]`);
-            if (r) r.checked = true;
-          }
-        } catch (e) {}
+      if (FIREBASE_URL.includes("TU-PROYECTO")) {
+        mostrarToast("Guardado local (falta URL Firebase)", "#f59e0b");
+        return;
+      }
+
+      setSyncBadge("☁️ Guardando...", "#94a3b8");
+      try {
+        const resp = await fetch(NUBE_ENDPOINT, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(data)
+        });
+        if (!resp.ok) throw new Error("Error al guardar");
+        setSyncBadge("☁️ Sincronizado con Firebase", "#22c55e");
+        mostrarToast("Guardado en la nube ✓");
+      } catch (e) {
+        setSyncBadge("⚠️ Guardado solo local (sin internet)", "#ef4444");
+        mostrarToast("Sin conexión: guardado en el equipo", "#ef4444");
       }
     }
 
@@ -463,17 +476,20 @@
         document.getElementById("cotizacionDolar").value = Number(json.venta).toFixed(2);
         estado.textContent = `Actualizado (${tipo === "blue" ? "Blue" : "Oficial"} venta)`;
         estado.style.color = "#22c55e";
-        guardarTodo(true);
+        guardarLocal(obtenerDatosPantalla());
+        calcular("uv");
+        calcular("textil");
       } catch (e) {
         estado.textContent = "Sin conexión (usando último valor guardado)";
         estado.style.color = "#ef4444";
       }
     }
 
-    window.addEventListener("DOMContentLoaded", () => {
-      cargarTodo();
+    window.addEventListener("DOMContentLoaded", async () => {
+      cargarLocal();
       calcular("uv");
       calcular("textil");
+      await cargarDesdeNube();
       actualizarDolar();
     });
   </script>
