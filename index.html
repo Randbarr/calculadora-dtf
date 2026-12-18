@@ -163,6 +163,22 @@
       cursor: pointer;
       margin-top: 10px;
     }
+    .btn-whatsapp {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 10px;
+      background: #25d366;
+      color: #052e16;
+      font-size: 0.98rem;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
     .res-line { display: flex; justify-content: space-between; font-size: 0.9rem; margin-bottom: 6px; }
     .divider { border: none; border-top: 1px solid var(--border); margin: 10px 0; }
     .res-total { font-size: 1.05rem; font-weight: 700; }
@@ -244,6 +260,7 @@
       <div class="res-final">
         <div class="lbl">Precio de venta sugerido</div>
         <div class="val" id="uv_r_final">$ 0.00</div>
+        <button class="btn-whatsapp" onclick="enviarWhatsApp('uv')">📲 Enviar presupuesto por WhatsApp</button>
       </div>
     </div>
 
@@ -301,6 +318,7 @@
       <div class="res-final">
         <div class="lbl">Precio de venta sugerido</div>
         <div class="val" id="textil_r_final">$ 0.00</div>
+        <button class="btn-whatsapp" onclick="enviarWhatsApp('textil')">📲 Enviar presupuesto por WhatsApp</button>
       </div>
     </div>
 
@@ -554,7 +572,24 @@
         estado.style.color = "#ef4444";
       }
     }
+    function enviarWhatsApp(tipo) {
+      // Asegura que el precio esté recién calculado antes de enviar
+      calcular(tipo);
 
+      const nombreServicio = tipo === "uv" ? "DTF UV" : "DTF Textil";
+      const largoCm = document.getElementById(tipo + "_cm").value;
+      const precioFinal = document.getElementById(tipo + "_r_final").textContent;
+
+      const mensaje =
+        `¡Hola! Te paso el presupuesto de *AB Laser*:\n\n` +
+        `• *Servicio:* ${nombreServicio}\n` +
+        `• *Largo:* ${largoCm} cm\n` +
+        `• *Total:* *${precioFinal}*\n\n` +
+        `Avisame si querés que avancemos con el pedido.`;
+
+      const url = `https://wa.me/?text=${encodeURIComponent(mensaje)}`;
+      window.open(url, "_blank");
+    }
     window.addEventListener("DOMContentLoaded", async () => {
       cargarLocal();
       calcular("uv");
