@@ -50,12 +50,44 @@
       padding: 12px;
       margin-bottom: 12px;
     }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
     .card h2 {
       font-size: 0.9rem;
       margin: 0 0 10px 0;
       color: #cbd5e1;
       text-transform: uppercase;
       letter-spacing: 0.5px;
+    }
+    .card-header h2 {
+      margin: 0;
+    }
+    .iva-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(34, 197, 94, 0.5);
+      color: #86efac;
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      user-select: none;
+    }
+    .iva-check input {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--green);
+      margin: 0;
+      cursor: pointer;
     }
     .dolar-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .radio-group { display: flex; gap: 10px; align-items: center; }
@@ -207,7 +239,7 @@
       <div class="res-line"><span>Costo Tintas (CMYK + W):</span><span id="uv_r_tintas">$ 0.00</span></div>
       <div class="res-line"><span>Costo Barniz (V):</span><span id="uv_r_extra">$ 0.00</span></div>
       <hr class="divider" />
-      <div class="res-line res-total"><span>Total Insumos:</span><span id="uv_r_total">$ 0.00</span></div>
+      <div class="res-line res-total"><span id="uv_lbl_total">Total Insumos:</span><span id="uv_r_total">$ 0.00</span></div>
       <div class="res-line res-ganancia"><span>Ganancia neta:</span><span id="uv_r_ganancia">$ 0.00</span></div>
       <div class="res-final">
         <div class="lbl">Precio de venta sugerido</div>
@@ -216,25 +248,31 @@
     </div>
 
     <div class="card">
-      <h2>2. Tintas UV + Barniz (USD / Litro)</h2>
+      <div class="card-header">
+        <h2>2. Tintas UV + Barniz (USD)</h2>
+        <label class="iva-check">
+          <input type="checkbox" id="uv_iva_insumos" onchange="toggleIva('uv')" />
+          + IVA 21%
+        </label>
+      </div>
       <div class="grid-2">
-        <div class="field"><label>Cyan (C) USD</label><input type="number" step="0.01" id="uv_c" value="68"></div>
-        <div class="field"><label>Black (K) USD</label><input type="number" step="0.01" id="uv_k" value="68"></div>
-        <div class="field"><label>Magenta (M) USD</label><input type="number" step="0.01" id="uv_m" value="68"></div>
-        <div class="field"><label>Blanco (W) USD</label><input type="number" step="0.01" id="uv_w" value="68"></div>
-        <div class="field"><label>Yellow (Y) USD</label><input type="number" step="0.01" id="uv_y" value="68"></div>
-        <div class="field"><label>Barniz (V) USD</label><input type="number" step="0.01" id="uv_extra" value="68"></div>
+        <div class="field"><label>Cyan (C) USD</label><input type="number" step="0.01" id="uv_c" value="68" oninput="calcular('uv')"></div>
+        <div class="field"><label>Black (K) USD</label><input type="number" step="0.01" id="uv_k" value="68" oninput="calcular('uv')"></div>
+        <div class="field"><label>Magenta (M) USD</label><input type="number" step="0.01" id="uv_m" value="68" oninput="calcular('uv')"></div>
+        <div class="field"><label>Blanco (W) USD</label><input type="number" step="0.01" id="uv_w" value="68" oninput="calcular('uv')"></div>
+        <div class="field"><label>Yellow (Y) USD</label><input type="number" step="0.01" id="uv_y" value="68" oninput="calcular('uv')"></div>
+        <div class="field"><label>Barniz (V) USD</label><input type="number" step="0.01" id="uv_extra" value="68" oninput="calcular('uv')"></div>
       </div>
     </div>
 
     <div class="card">
       <h2>3. Rollo Film A+B y Consumo</h2>
       <div class="grid-2">
-        <div class="field"><label>Precio Rollo (USD)</label><input type="number" step="0.01" id="uv_film_precio" value="100"></div>
-        <div class="field"><label>Largo Rollo (m)</label><input type="number" step="0.1" id="uv_film_metros" value="100"></div>
-        <div class="field"><label>CMYK total (ml/m)</label><input type="number" step="0.1" id="uv_ml_color" value="8"></div>
-        <div class="field"><label>Blanco (ml/m)</label><input type="number" step="0.1" id="uv_ml_blanco" value="14"></div>
-        <div class="field"><label>Barniz (ml/m)</label><input type="number" step="0.1" id="uv_ml_extra" value="6"></div>
+        <div class="field"><label>Precio Rollo (USD)</label><input type="number" step="0.01" id="uv_film_precio" value="100" oninput="calcular('uv')"></div>
+        <div class="field"><label>Largo Rollo (m)</label><input type="number" step="0.1" id="uv_film_metros" value="100" oninput="calcular('uv')"></div>
+        <div class="field"><label>CMYK total (ml/m)</label><input type="number" step="0.1" id="uv_ml_color" value="8" oninput="calcular('uv')"></div>
+        <div class="field"><label>Blanco (ml/m)</label><input type="number" step="0.1" id="uv_ml_blanco" value="14" oninput="calcular('uv')"></div>
+        <div class="field"><label>Barniz (ml/m)</label><input type="number" step="0.1" id="uv_ml_extra" value="6" oninput="calcular('uv')"></div>
       </div>
       <button class="btn-secondary" onclick="guardarEnNube()">☁️ Guardar y sincronizar todos los precios</button>
     </div>
@@ -258,7 +296,7 @@
       <div class="res-line"><span>Costo Tintas (CMYK + W1/W2):</span><span id="textil_r_tintas">$ 0.00</span></div>
       <div class="res-line"><span>Costo Poliamida:</span><span id="textil_r_extra">$ 0.00</span></div>
       <hr class="divider" />
-      <div class="res-line res-total"><span>Total Insumos:</span><span id="textil_r_total">$ 0.00</span></div>
+      <div class="res-line res-total"><span id="textil_lbl_total">Total Insumos:</span><span id="textil_r_total">$ 0.00</span></div>
       <div class="res-line res-ganancia"><span>Ganancia neta:</span><span id="textil_r_ganancia">$ 0.00</span></div>
       <div class="res-final">
         <div class="lbl">Precio de venta sugerido</div>
@@ -267,26 +305,32 @@
     </div>
 
     <div class="card">
-      <h2>2. Tintas Textil (USD / Litro)</h2>
+      <div class="card-header">
+        <h2>2. Tintas Textil (USD)</h2>
+        <label class="iva-check">
+          <input type="checkbox" id="textil_iva_insumos" onchange="toggleIva('textil')" />
+          + IVA 21%
+        </label>
+      </div>
       <div class="grid-2">
-        <div class="field"><label>Cyan (C) USD</label><input type="number" step="0.01" id="textil_c" value="30"></div>
-        <div class="field"><label>Black (K) USD</label><input type="number" step="0.01" id="textil_k" value="30"></div>
-        <div class="field"><label>Magenta (M) USD</label><input type="number" step="0.01" id="textil_m" value="30"></div>
-        <div class="field"><label>Blanco 1 (W1) USD</label><input type="number" step="0.01" id="textil_w" value="30"></div>
-        <div class="field"><label>Yellow (Y) USD</label><input type="number" step="0.01" id="textil_y" value="30"></div>
-        <div class="field"><label>Blanco 2 (W2) USD</label><input type="number" step="0.01" id="textil_extra" value="30"></div>
+        <div class="field"><label>Cyan (C) USD</label><input type="number" step="0.01" id="textil_c" value="30" oninput="calcular('textil')"></div>
+        <div class="field"><label>Black (K) USD</label><input type="number" step="0.01" id="textil_k" value="30" oninput="calcular('textil')"></div>
+        <div class="field"><label>Magenta (M) USD</label><input type="number" step="0.01" id="textil_m" value="30" oninput="calcular('textil')"></div>
+        <div class="field"><label>Blanco 1 (W1) USD</label><input type="number" step="0.01" id="textil_w" value="30" oninput="calcular('textil')"></div>
+        <div class="field"><label>Yellow (Y) USD</label><input type="number" step="0.01" id="textil_y" value="30" oninput="calcular('textil')"></div>
+        <div class="field"><label>Blanco 2 (W2) USD</label><input type="number" step="0.01" id="textil_extra" value="30" oninput="calcular('textil')"></div>
       </div>
     </div>
 
     <div class="card">
       <h2>3. Rollo Film, Poliamida y Consumo</h2>
       <div class="grid-2">
-        <div class="field"><label>Precio Rollo (USD)</label><input type="number" step="0.01" id="textil_film_precio" value="50"></div>
-        <div class="field"><label>Largo Rollo (m)</label><input type="number" step="0.1" id="textil_film_metros" value="100"></div>
-        <div class="field"><label>Polvo x Kg (USD)</label><input type="number" step="0.01" id="textil_polvo_kg" value="25"></div>
-        <div class="field"><label>Polvo (g/m)</label><input type="number" step="0.1" id="textil_g_polvo" value="20"></div>
-        <div class="field"><label>CMYK total (ml/m)</label><input type="number" step="0.1" id="textil_ml_color" value="8"></div>
-        <div class="field"><label>Blanco (ml/m)</label><input type="number" step="0.1" id="textil_ml_blanco" value="14"></div>
+        <div class="field"><label>Precio Rollo (USD)</label><input type="number" step="0.01" id="textil_film_precio" value="50" oninput="calcular('textil')"></div>
+        <div class="field"><label>Largo Rollo (m)</label><input type="number" step="0.1" id="textil_film_metros" value="100" oninput="calcular('textil')"></div>
+        <div class="field"><label>Polvo x Kg (USD)</label><input type="number" step="0.01" id="textil_polvo_kg" value="25" oninput="calcular('textil')"></div>
+        <div class="field"><label>Polvo (g/m)</label><input type="number" step="0.1" id="textil_g_polvo" value="20" oninput="calcular('textil')"></div>
+        <div class="field"><label>CMYK total (ml/m)</label><input type="number" step="0.1" id="textil_ml_color" value="8" oninput="calcular('textil')"></div>
+        <div class="field"><label>Blanco (ml/m)</label><input type="number" step="0.1" id="textil_ml_blanco" value="14" oninput="calcular('textil')"></div>
       </div>
       <button class="btn-secondary" onclick="guardarEnNube()">☁️ Guardar y sincronizar todos los precios</button>
     </div>
@@ -295,10 +339,9 @@
   <div id="toast" class="toast">Sincronizado en la nube ✓</div>
 
   <script>
-    // PEGÁ ACÁ TU URL DE FIREBASE (sin barra al final)
-    const FIREBASE_URL = "https://calculadora-dtf-ablaser-default-rtdb.firebaseio.com/";
+    const FIREBASE_URL = "https://calculadora-dtf-ablaser-default-rtdb.firebaseio.com";
     const NUBE_ENDPOINT = `${FIREBASE_URL.replace(/\/$/, "")}/precios_dtf.json`;
-    const STORAGE_KEY = "ablaser_calc_dtf_v2";
+    const STORAGE_KEY = "ablaser_calc_dtf_v3";
 
     const CAMPOS = [
       "uv_c","uv_m","uv_y","uv_k","uv_w","uv_extra","uv_film_precio","uv_film_metros","uv_ml_color","uv_ml_blanco","uv_ml_extra","uv_cm","uv_ganancia","uv_merma",
@@ -311,7 +354,7 @@
     }
 
     function val(id) {
-      const n = parseFloat(document.getElementById(id).value.replace(",", "."));
+      const n = parseFloat(String(document.getElementById(id).value).replace(",", "."));
       return isNaN(n) ? 0 : n;
     }
 
@@ -337,8 +380,36 @@
       calcular(nombre);
     }
 
+    function toggleIva(tipo) {
+      const checked = document.getElementById(tipo + "_iva_insumos").checked;
+      const factor = checked ? 1.21 : (1 / 1.21);
+      const ids = [
+        tipo + "_c", tipo + "_m", tipo + "_y", tipo + "_k",
+        tipo + "_w", tipo + "_extra", tipo + "_film_precio"
+      ];
+      if (tipo === "textil") {
+        ids.push("textil_polvo_kg");
+      }
+
+      ids.forEach(id => {
+        const el = document.getElementById(id);
+        const actual = parseFloat(String(el.value).replace(",", "."));
+        if (!isNaN(actual)) {
+          const nuevo = Math.round(actual * factor * 100) / 100;
+          el.value = String(nuevo);
+        }
+      });
+
+      calcular(tipo);
+    }
+
     function calcular(tipo) {
       const dolar = val("cotizacionDolar");
+      const ivaChecked = document.getElementById(tipo + "_iva_insumos").checked;
+      const lblTotal = document.getElementById(tipo + "_lbl_total");
+      lblTotal.textContent = ivaChecked ? "Total Insumos (IVA 21% inc.):" : "Total Insumos:";
+
+      // Los valores de las cajas ya reflejan el precio real (con o sin IVA)
       const c_ml = (val(tipo + "_c") * dolar) / 1000;
       const m_ml = (val(tipo + "_m") * dolar) / 1000;
       const y_ml = (val(tipo + "_y") * dolar) / 1000;
@@ -384,6 +455,8 @@
     function obtenerDatosPantalla() {
       const data = {
         tipoDolar: document.querySelector('input[name="tipoDolar"]:checked').value,
+        uv_iva_insumos: document.getElementById("uv_iva_insumos").checked,
+        textil_iva_insumos: document.getElementById("textil_iva_insumos").checked,
         actualizado: new Date().toISOString()
       };
       CAMPOS.forEach(id => {
@@ -400,6 +473,12 @@
       if (data.tipoDolar) {
         const r = document.querySelector(`input[name="tipoDolar"][value="${data.tipoDolar}"]`);
         if (r) r.checked = true;
+      }
+      if (data.uv_iva_insumos !== undefined) {
+        document.getElementById("uv_iva_insumos").checked = Boolean(data.uv_iva_insumos);
+      }
+      if (data.textil_iva_insumos !== undefined) {
+        document.getElementById("textil_iva_insumos").checked = Boolean(data.textil_iva_insumos);
       }
       calcular("uv");
       calcular("textil");
@@ -418,10 +497,6 @@
     }
 
     async function cargarDesdeNube() {
-      if (FIREBASE_URL.includes("TU-PROYECTO")) {
-        setSyncBadge("⚠️ Falta configurar URL de Firebase", "#f59e0b");
-        return;
-      }
       try {
         const resp = await fetch(NUBE_ENDPOINT);
         if (!resp.ok) throw new Error("Error de red");
@@ -443,11 +518,6 @@
       guardarLocal(data);
       calcular("uv");
       calcular("textil");
-
-      if (FIREBASE_URL.includes("TU-PROYECTO")) {
-        mostrarToast("Guardado local (falta URL Firebase)", "#f59e0b");
-        return;
-      }
 
       setSyncBadge("☁️ Guardando...", "#94a3b8");
       try {
