@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0f172a" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <title>Calculadora DTF - AB Laser</title>
+  <title>Calculadora de Costos - AB Laser</title>
   <style>
     :root {
       --bg: #0f172a;
@@ -17,7 +17,6 @@
       --accent: #3b82f6;
       --green: #22c55e;
       --red: #ef4444;
-      --amber: #f59e0b;
       --border: #334155;
     }
     * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
@@ -26,9 +25,9 @@
       padding: 12px;
       background: var(--bg);
       color: var(--text);
-      max-width: 520px;
+      max-width: 560px;
       margin-inline: auto;
-      padding-bottom: 32px;
+      padding-bottom: 36px;
     }
     header { text-align: center; margin-bottom: 10px; }
     header h1 { font-size: 1.25rem; margin: 0 0 2px 0; }
@@ -58,15 +57,13 @@
       gap: 8px;
     }
     .card h2 {
-      font-size: 0.9rem;
+      font-size: 0.86rem;
       margin: 0 0 10px 0;
       color: #cbd5e1;
       text-transform: uppercase;
       letter-spacing: 0.5px;
     }
-    .card-header h2 {
-      margin: 0;
-    }
+    .card-header h2 { margin: 0; }
     .iva-check {
       display: inline-flex;
       align-items: center;
@@ -76,7 +73,7 @@
       color: #86efac;
       padding: 5px 10px;
       border-radius: 8px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
@@ -112,15 +109,20 @@
       cursor: pointer;
     }
     .estado-dolar { font-size: 0.78rem; margin-top: 6px; color: var(--muted); }
-    .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
     .tab-btn {
-      padding: 12px;
+      padding: 11px 8px;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--card);
       color: var(--muted);
       font-weight: 600;
-      font-size: 0.95rem;
+      font-size: 0.9rem;
       cursor: pointer;
     }
     .tab-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
@@ -129,24 +131,25 @@
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .field { display: flex; flex-direction: column; gap: 4px; }
     .field label { font-size: 0.78rem; color: var(--muted); }
-    .field input {
+    .field input, .tbl-input, .tbl-select {
       width: 100%;
-      padding: 9px 10px;
+      padding: 8px 9px;
       border-radius: 8px;
       border: 1px solid var(--border);
       background: var(--bg);
       color: var(--text);
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       text-align: right;
     }
+    .tbl-select { text-align: center; padding: 8px 4px; }
     .btn-primary {
       width: 100%;
-      padding: 14px;
+      padding: 13px;
       border: none;
       border-radius: 10px;
       background: var(--accent);
       color: #fff;
-      font-size: 1rem;
+      font-size: 0.98rem;
       font-weight: 700;
       cursor: pointer;
       margin-top: 4px;
@@ -181,7 +184,7 @@
     }
     .res-line { display: flex; justify-content: space-between; font-size: 0.9rem; margin-bottom: 6px; }
     .divider { border: none; border-top: 1px solid var(--border); margin: 10px 0; }
-    .res-total { font-size: 1.05rem; font-weight: 700; }
+    .res-total { font-size: 1.02rem; font-weight: 700; }
     .res-ganancia { color: var(--green); font-weight: 600; }
     .res-final {
       text-align: center;
@@ -191,8 +194,62 @@
       padding: 12px;
       margin-top: 10px;
     }
-    .res-final .lbl { font-size: 0.8rem; color: #bfdbfe; text-transform: uppercase; }
-    .res-final .val { font-size: 1.65rem; font-weight: 800; color: #60a5fa; margin-top: 2px; }
+    .res-final .lbl { font-size: 0.78rem; color: #bfdbfe; text-transform: uppercase; }
+    .res-final .val { font-size: 1.6rem; font-weight: 800; color: #60a5fa; margin-top: 2px; }
+    .costo-cm2 {
+      margin-top: 10px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: rgba(59, 130, 246, 0.12);
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      color: #93c5fd;
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-align: center;
+    }
+    .fila-item {
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px;
+      margin-bottom: 8px;
+    }
+    .fila-inputs-bases {
+      display: grid;
+      grid-template-columns: 1fr 1fr 0.95fr 0.85fr;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+    .fila-inputs-acr {
+      display: grid;
+      grid-template-columns: 1fr 1fr 0.9fr;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+    .mini-lbl {
+      display: block;
+      font-size: 0.68rem;
+      color: var(--muted);
+      margin-bottom: 2px;
+      text-align: center;
+    }
+    .fila-res {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: #cbd5e1;
+      padding-top: 4px;
+      border-top: 1px dashed var(--border);
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+    .fila-res .pu { color: var(--green); font-weight: 600; }
+    .fila-res .sub { color: #60a5fa; font-weight: 700; }
+    .nota-ayuda {
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin: -4px 0 10px 0;
+    }
     .toast {
       position: fixed;
       bottom: 18px;
@@ -212,8 +269,8 @@
 <body>
 
   <header>
-    <h1>Calculadora DTF - AB Laser</h1>
-    <p>Costos en USD convertidos a Pesos (ARS)</p>
+    <h1>Calculadora de Costos - AB Laser</h1>
+    <p>DTF UV, DTF Textil, Bases de Tortas y Acrílico Espejo</p>
     <div id="syncBadge" class="sync-badge">☁️ Sincronizando...</div>
   </header>
 
@@ -225,7 +282,7 @@
         <label><input type="radio" name="tipoDolar" value="oficial" onchange="actualizarDolar()"> Oficial</label>
         <label><input type="radio" name="tipoDolar" value="blue" checked onchange="actualizarDolar()"> Blue</label>
       </div>
-      <input type="number" step="0.01" id="cotizacionDolar" class="dolar-input" value="1200" oninput="calcular('uv'); calcular('textil');" />
+      <input type="number" step="0.01" id="cotizacionDolar" class="dolar-input" value="1200" oninput="calcularDTF('uv'); calcularDTF('textil');" />
       <button class="btn-small" onclick="actualizarDolar()">🔄 Actualizar</button>
     </div>
     <div id="estadoDolar" class="estado-dolar">Consultando cotización...</div>
@@ -235,6 +292,8 @@
   <div class="tabs">
     <button class="tab-btn active" onclick="cambiarTab('uv', this)">DTF UV</button>
     <button class="tab-btn" onclick="cambiarTab('textil', this)">DTF Textil</button>
+    <button class="tab-btn" onclick="cambiarTab('bases', this)">Bases de Tortas</button>
+    <button class="tab-btn" onclick="cambiarTab('acrilico', this)">Acrílico Espejo</button>
   </div>
 
   <!-- TAB DTF UV -->
@@ -242,11 +301,11 @@
     <div class="card">
       <h2>1. Trabajo Actual (DTF UV)</h2>
       <div class="grid-2">
-        <div class="field"><label>Largo a imprimir (cm)</label><input type="number" step="0.1" id="uv_cm" value="100" oninput="calcular('uv')"></div>
-        <div class="field"><label>Ganancia (%)</label><input type="number" step="1" id="uv_ganancia" value="100" oninput="calcular('uv')"></div>
-        <div class="field"><label>Cobertura extra / merma (%)</label><input type="number" step="1" id="uv_merma" value="10" oninput="calcular('uv')"></div>
+        <div class="field"><label>Largo a imprimir (cm)</label><input type="number" step="0.1" id="uv_cm" value="100" oninput="calcularDTF('uv')"></div>
+        <div class="field"><label>Ganancia (%)</label><input type="number" step="1" id="uv_ganancia" value="100" oninput="calcularDTF('uv')"></div>
+        <div class="field"><label>Cobertura extra / merma (%)</label><input type="number" step="1" id="uv_merma" value="10" oninput="calcularDTF('uv')"></div>
       </div>
-      <button class="btn-primary" style="margin-top:12px;" onclick="calcular('uv')">⚡ CALCULAR PRECIO</button>
+      <button class="btn-primary" style="margin-top:12px;" onclick="calcularDTF('uv')">⚡ CALCULAR PRECIO</button>
     </div>
 
     <div class="card">
@@ -260,8 +319,8 @@
       <div class="res-final">
         <div class="lbl">Precio de venta sugerido</div>
         <div class="val" id="uv_r_final">$ 0.00</div>
-        <button class="btn-whatsapp" onclick="enviarWhatsApp('uv')">📲 Enviar presupuesto por WhatsApp</button>
       </div>
+      <button class="btn-whatsapp" onclick="enviarWhatsAppDTF('uv')">📲 Enviar presupuesto por WhatsApp</button>
     </div>
 
     <div class="card">
@@ -273,25 +332,25 @@
         </label>
       </div>
       <div class="grid-2">
-        <div class="field"><label>Cyan (C) USD</label><input type="number" step="0.01" id="uv_c" value="68" oninput="calcular('uv')"></div>
-        <div class="field"><label>Black (K) USD</label><input type="number" step="0.01" id="uv_k" value="68" oninput="calcular('uv')"></div>
-        <div class="field"><label>Magenta (M) USD</label><input type="number" step="0.01" id="uv_m" value="68" oninput="calcular('uv')"></div>
-        <div class="field"><label>Blanco (W) USD</label><input type="number" step="0.01" id="uv_w" value="68" oninput="calcular('uv')"></div>
-        <div class="field"><label>Yellow (Y) USD</label><input type="number" step="0.01" id="uv_y" value="68" oninput="calcular('uv')"></div>
-        <div class="field"><label>Barniz (V) USD</label><input type="number" step="0.01" id="uv_extra" value="68" oninput="calcular('uv')"></div>
+        <div class="field"><label>Cyan (C) USD</label><input type="number" step="0.01" id="uv_c" value="68" oninput="calcularDTF('uv')"></div>
+        <div class="field"><label>Black (K) USD</label><input type="number" step="0.01" id="uv_k" value="68" oninput="calcularDTF('uv')"></div>
+        <div class="field"><label>Magenta (M) USD</label><input type="number" step="0.01" id="uv_m" value="68" oninput="calcularDTF('uv')"></div>
+        <div class="field"><label>Blanco (W) USD</label><input type="number" step="0.01" id="uv_w" value="68" oninput="calcularDTF('uv')"></div>
+        <div class="field"><label>Yellow (Y) USD</label><input type="number" step="0.01" id="uv_y" value="68" oninput="calcularDTF('uv')"></div>
+        <div class="field"><label>Barniz (V) USD</label><input type="number" step="0.01" id="uv_extra" value="68" oninput="calcularDTF('uv')"></div>
       </div>
     </div>
 
     <div class="card">
       <h2>3. Rollo Film A+B y Consumo</h2>
       <div class="grid-2">
-        <div class="field"><label>Precio Rollo (USD)</label><input type="number" step="0.01" id="uv_film_precio" value="100" oninput="calcular('uv')"></div>
-        <div class="field"><label>Largo Rollo (m)</label><input type="number" step="0.1" id="uv_film_metros" value="100" oninput="calcular('uv')"></div>
-        <div class="field"><label>CMYK total (ml/m)</label><input type="number" step="0.1" id="uv_ml_color" value="8" oninput="calcular('uv')"></div>
-        <div class="field"><label>Blanco (ml/m)</label><input type="number" step="0.1" id="uv_ml_blanco" value="14" oninput="calcular('uv')"></div>
-        <div class="field"><label>Barniz (ml/m)</label><input type="number" step="0.1" id="uv_ml_extra" value="6" oninput="calcular('uv')"></div>
+        <div class="field"><label>Precio Rollo (USD)</label><input type="number" step="0.01" id="uv_film_precio" value="100" oninput="calcularDTF('uv')"></div>
+        <div class="field"><label>Largo Rollo (m)</label><input type="number" step="0.1" id="uv_film_metros" value="100" oninput="calcularDTF('uv')"></div>
+        <div class="field"><label>CMYK total (ml/m)</label><input type="number" step="0.1" id="uv_ml_color" value="8" oninput="calcularDTF('uv')"></div>
+        <div class="field"><label>Blanco (ml/m)</label><input type="number" step="0.1" id="uv_ml_blanco" value="14" oninput="calcularDTF('uv')"></div>
+        <div class="field"><label>Barniz (ml/m)</label><input type="number" step="0.1" id="uv_ml_extra" value="6" oninput="calcularDTF('uv')"></div>
       </div>
-      <button class="btn-secondary" onclick="guardarEnNube()">☁️ Guardar y sincronizar todos los precios</button>
+      <button class="btn-secondary" onclick="guardarEnNube()">☁️ Guardar y sincronizar TODO</button>
     </div>
   </div>
 
@@ -300,11 +359,11 @@
     <div class="card">
       <h2>1. Trabajo Actual (DTF Textil)</h2>
       <div class="grid-2">
-        <div class="field"><label>Largo a imprimir (cm)</label><input type="number" step="0.1" id="textil_cm" value="100" oninput="calcular('textil')"></div>
-        <div class="field"><label>Ganancia (%)</label><input type="number" step="1" id="textil_ganancia" value="100" oninput="calcular('textil')"></div>
-        <div class="field"><label>Cobertura extra / merma (%)</label><input type="number" step="1" id="textil_merma" value="10" oninput="calcular('textil')"></div>
+        <div class="field"><label>Largo a imprimir (cm)</label><input type="number" step="0.1" id="textil_cm" value="100" oninput="calcularDTF('textil')"></div>
+        <div class="field"><label>Ganancia (%)</label><input type="number" step="1" id="textil_ganancia" value="100" oninput="calcularDTF('textil')"></div>
+        <div class="field"><label>Cobertura extra / merma (%)</label><input type="number" step="1" id="textil_merma" value="10" oninput="calcularDTF('textil')"></div>
       </div>
-      <button class="btn-primary" style="margin-top:12px;" onclick="calcular('textil')">⚡ CALCULAR PRECIO</button>
+      <button class="btn-primary" style="margin-top:12px;" onclick="calcularDTF('textil')">⚡ CALCULAR PRECIO</button>
     </div>
 
     <div class="card">
@@ -318,8 +377,8 @@
       <div class="res-final">
         <div class="lbl">Precio de venta sugerido</div>
         <div class="val" id="textil_r_final">$ 0.00</div>
-        <button class="btn-whatsapp" onclick="enviarWhatsApp('textil')">📲 Enviar presupuesto por WhatsApp</button>
       </div>
+      <button class="btn-whatsapp" onclick="enviarWhatsAppDTF('textil')">📲 Enviar presupuesto por WhatsApp</button>
     </div>
 
     <div class="card">
@@ -331,26 +390,79 @@
         </label>
       </div>
       <div class="grid-2">
-        <div class="field"><label>Cyan (C) USD</label><input type="number" step="0.01" id="textil_c" value="30" oninput="calcular('textil')"></div>
-        <div class="field"><label>Black (K) USD</label><input type="number" step="0.01" id="textil_k" value="30" oninput="calcular('textil')"></div>
-        <div class="field"><label>Magenta (M) USD</label><input type="number" step="0.01" id="textil_m" value="30" oninput="calcular('textil')"></div>
-        <div class="field"><label>Blanco 1 (W1) USD</label><input type="number" step="0.01" id="textil_w" value="30" oninput="calcular('textil')"></div>
-        <div class="field"><label>Yellow (Y) USD</label><input type="number" step="0.01" id="textil_y" value="30" oninput="calcular('textil')"></div>
-        <div class="field"><label>Blanco 2 (W2) USD</label><input type="number" step="0.01" id="textil_extra" value="30" oninput="calcular('textil')"></div>
+        <div class="field"><label>Cyan (C) USD</label><input type="number" step="0.01" id="textil_c" value="30" oninput="calcularDTF('textil')"></div>
+        <div class="field"><label>Black (K) USD</label><input type="number" step="0.01" id="textil_k" value="30" oninput="calcularDTF('textil')"></div>
+        <div class="field"><label>Magenta (M) USD</label><input type="number" step="0.01" id="textil_m" value="30" oninput="calcularDTF('textil')"></div>
+        <div class="field"><label>Blanco 1 (W1) USD</label><input type="number" step="0.01" id="textil_w" value="30" oninput="calcularDTF('textil')"></div>
+        <div class="field"><label>Yellow (Y) USD</label><input type="number" step="0.01" id="textil_y" value="30" oninput="calcularDTF('textil')"></div>
+        <div class="field"><label>Blanco 2 (W2) USD</label><input type="number" step="0.01" id="textil_extra" value="30" oninput="calcularDTF('textil')"></div>
       </div>
     </div>
 
     <div class="card">
       <h2>3. Rollo Film, Poliamida y Consumo</h2>
       <div class="grid-2">
-        <div class="field"><label>Precio Rollo (USD)</label><input type="number" step="0.01" id="textil_film_precio" value="50" oninput="calcular('textil')"></div>
-        <div class="field"><label>Largo Rollo (m)</label><input type="number" step="0.1" id="textil_film_metros" value="100" oninput="calcular('textil')"></div>
-        <div class="field"><label>Polvo x Kg (USD)</label><input type="number" step="0.01" id="textil_polvo_kg" value="25" oninput="calcular('textil')"></div>
-        <div class="field"><label>Polvo (g/m)</label><input type="number" step="0.1" id="textil_g_polvo" value="20" oninput="calcular('textil')"></div>
-        <div class="field"><label>CMYK total (ml/m)</label><input type="number" step="0.1" id="textil_ml_color" value="8" oninput="calcular('textil')"></div>
-        <div class="field"><label>Blanco (ml/m)</label><input type="number" step="0.1" id="textil_ml_blanco" value="14" oninput="calcular('textil')"></div>
+        <div class="field"><label>Precio Rollo (USD)</label><input type="number" step="0.01" id="textil_film_precio" value="50" oninput="calcularDTF('textil')"></div>
+        <div class="field"><label>Largo Rollo (m)</label><input type="number" step="0.1" id="textil_film_metros" value="100" oninput="calcularDTF('textil')"></div>
+        <div class="field"><label>Polvo x Kg (USD)</label><input type="number" step="0.01" id="textil_polvo_kg" value="25" oninput="calcularDTF('textil')"></div>
+        <div class="field"><label>Polvo (g/m)</label><input type="number" step="0.1" id="textil_g_polvo" value="20" oninput="calcularDTF('textil')"></div>
+        <div class="field"><label>CMYK total (ml/m)</label><input type="number" step="0.1" id="textil_ml_color" value="8" oninput="calcularDTF('textil')"></div>
+        <div class="field"><label>Blanco (ml/m)</label><input type="number" step="0.1" id="textil_ml_blanco" value="14" oninput="calcularDTF('textil')"></div>
       </div>
-      <button class="btn-secondary" onclick="guardarEnNube()">☁️ Guardar y sincronizar todos los precios</button>
+      <button class="btn-secondary" onclick="guardarEnNube()">☁️ Guardar y sincronizar TODO</button>
+    </div>
+  </div>
+
+  <!-- TAB BASES DE TORTAS -->
+  <div id="tab-bases" class="tab-content">
+    <div class="card">
+      <h2>1. Placas de Fibrofácil / MDF (ARS)</h2>
+      <div class="grid-2">
+        <div class="field"><label>Placa 3 mm ($)</label><input type="number" step="100" id="bases_p3" value="46000" oninput="calcularBases()"></div>
+        <div class="field"><label>Placa 5 mm ($)</label><input type="number" step="100" id="bases_p5" value="68000" oninput="calcularBases()"></div>
+        <div class="field"><label>Ancho placa (cm)</label><input type="number" step="0.1" id="bases_ancho_placa" value="180" oninput="calcularBases()"></div>
+        <div class="field"><label>Alto placa (cm)</label><input type="number" step="0.1" id="bases_largo_placa" value="260" oninput="calcularBases()"></div>
+        <div class="field"><label>Multiplicador (x)</label><input type="number" step="0.1" id="bases_multiplicador" value="2" oninput="calcularBases()"></div>
+      </div>
+      <div id="bases_cm2_info" class="costo-cm2">Costo por cm² → 3 mm: $0.000 | 5 mm:$ 0.000</div>
+    </div>
+
+    <div class="card">
+      <h2>2. Tabla de Bases (Ancho × Alto)</h2>
+      <p class="nota-ayuda">Si dejás Alto vacío o en 0, toma Ancho × Ancho (sirve para redonda o cuadrada).</p>
+      <div id="bases_filas"></div>
+      <div class="res-final">
+        <div class="lbl">Total Pedido Bases de Tortas</div>
+        <div class="val" id="bases_total">$ 0.00</div>
+      </div>
+      <button class="btn-whatsapp" onclick="enviarWhatsAppTabla('bases')">📲 Enviar presupuesto por WhatsApp</button>
+      <button class="btn-secondary" onclick="guardarEnNube()">☁️ Guardar y sincronizar TODO</button>
+    </div>
+  </div>
+
+  <!-- TAB ACRÍLICO ESPEJO -->
+  <div id="tab-acrilico" class="tab-content">
+    <div class="card">
+      <h2>1. Plancha de Acrílico Espejo (ARS)</h2>
+      <div class="grid-2">
+        <div class="field"><label>Plancha Acrílico Espejo ($)</label><input type="number" step="100" id="acr_precio" value="85000" oninput="calcularAcrilico()"></div>
+        <div class="field"><label>Multiplicador (x)</label><input type="number" step="0.1" id="acr_multiplicador" value="3" oninput="calcularAcrilico()"></div>
+        <div class="field"><label>Ancho plancha (cm)</label><input type="number" step="0.1" id="acr_ancho_placa" value="122" oninput="calcularAcrilico()"></div>
+        <div class="field"><label>Alto plancha (cm)</label><input type="number" step="0.1" id="acr_largo_placa" value="244" oninput="calcularAcrilico()"></div>
+      </div>
+      <div id="acr_cm2_info" class="costo-cm2">Costo por cm² (Acrílico Espejo): $ 0.000</div>
+    </div>
+
+    <div class="card">
+      <h2>2. Tabla de Toppers / Acrílico Espejo</h2>
+      <p class="nota-ayuda">Si dejás Alto vacío o en 0, toma Ancho × Ancho.</p>
+      <div id="acr_filas"></div>
+      <div class="res-final">
+        <div class="lbl">Total Pedido Acrílico Espejo</div>
+        <div class="val" id="acr_total">$ 0.00</div>
+      </div>
+      <button class="btn-whatsapp" onclick="enviarWhatsAppTabla('acrilico')">📲 Enviar presupuesto por WhatsApp</button>
+      <button class="btn-secondary" onclick="guardarEnNube()">☁️ Guardar y sincronizar TODO</button>
     </div>
   </div>
 
@@ -359,12 +471,32 @@
   <script>
     const FIREBASE_URL = "https://calculadora-dtf-ablaser-default-rtdb.firebaseio.com";
     const NUBE_ENDPOINT = `${FIREBASE_URL.replace(/\/$/, "")}/precios_dtf.json`;
-    const STORAGE_KEY = "ablaser_calc_dtf_v3";
+    const STORAGE_KEY = "ablaser_calc_v4";
 
-    const CAMPOS = [
+    const CAMPOS_SIMPLES = [
       "uv_c","uv_m","uv_y","uv_k","uv_w","uv_extra","uv_film_precio","uv_film_metros","uv_ml_color","uv_ml_blanco","uv_ml_extra","uv_cm","uv_ganancia","uv_merma",
       "textil_c","textil_m","textil_y","textil_k","textil_w","textil_extra","textil_film_precio","textil_film_metros","textil_polvo_kg","textil_g_polvo","textil_ml_color","textil_ml_blanco","textil_cm","textil_ganancia","textil_merma",
+      "bases_p3","bases_p5","bases_ancho_placa","bases_largo_placa","bases_multiplicador",
+      "acr_precio","acr_ancho_placa","acr_largo_placa","acr_multiplicador",
       "cotizacionDolar"
+    ];
+
+    const FILAS_BASES_DEF = [
+      { ancho: 30, alto: 30, espesor: "3mm", cantidad: 1 },
+      { ancho: 24, alto: 24, espesor: "3mm", cantidad: 1 },
+      { ancho: 25, alto: 25, espesor: "3mm", cantidad: 30 },
+      { ancho: 32, alto: 32, espesor: "3mm", cantidad: 1 },
+      { ancho: 33, alto: 33, espesor: "3mm", cantidad: 1 },
+      { ancho: 44, alto: 44, espesor: "5mm", cantidad: 1 }
+    ];
+
+    const FILAS_ACR_DEF = [
+      { ancho: 15, alto: 15, cantidad: 1 },
+      { ancho: 12, alto: 12, cantidad: 0 },
+      { ancho: 10, alto: 10, cantidad: 0 },
+      { ancho: 0, alto: 0, cantidad: 0 },
+      { ancho: 0, alto: 0, cantidad: 0 },
+      { ancho: 0, alto: 0, cantidad: 0 }
     ];
 
     function fmt(num) {
@@ -372,7 +504,9 @@
     }
 
     function val(id) {
-      const n = parseFloat(String(document.getElementById(id).value).replace(",", "."));
+      const el = document.getElementById(id);
+      if (!el) return 0;
+      const n = parseFloat(String(el.value).replace(",", "."));
       return isNaN(n) ? 0 : n;
     }
 
@@ -390,44 +524,77 @@
       setTimeout(() => t.style.display = "none", 2200);
     }
 
+    function crearFilasHTML() {
+      const cb = document.getElementById("bases_filas");
+      cb.innerHTML = FILAS_BASES_DEF.map((f, i) => `
+        <div class="fila-item">
+          <div class="fila-inputs-bases">
+            <div><span class="mini-lbl">Ancho (cm)</span><input type="number" step="0.1" id="b_anc_${i}" class="tbl-input" value="${f.ancho}" oninput="calcularBases()"></div>
+            <div><span class="mini-lbl">Alto (cm)</span><input type="number" step="0.1" id="b_alt_${i}" class="tbl-input" value="${f.alto}" oninput="calcularBases()"></div>
+            <div><span class="mini-lbl">Espesor</span>
+              <select id="b_esp_${i}" class="tbl-select" onchange="calcularBases()">
+                <option value="3mm" ${f.espesor === "3mm" ? "selected" : ""}>3 mm</option>
+                <option value="5mm" ${f.espesor === "5mm" ? "selected" : ""}>5 mm</option>
+              </select>
+            </div>
+            <div><span class="mini-lbl">Cant.</span><input type="number" step="1" id="b_cant_${i}" class="tbl-input" value="${f.cantidad}" oninput="calcularBases()"></div>
+          </div>
+          <div class="fila-res">
+            <span id="b_area_${i}">0 cm²</span>
+            <span id="b_costo_${i}">Costo: $ 0.00</span>
+            <span id="b_pu_${i}" class="pu">Unit: $ 0.00</span>
+            <span id="b_sub_${i}" class="sub">Sub: $ 0.00</span>
+          </div>
+        </div>
+      `).join("");
+
+      const ca = document.getElementById("acr_filas");
+      ca.innerHTML = FILAS_ACR_DEF.map((f, i) => `
+        <div class="fila-item">
+          <div class="fila-inputs-acr">
+            <div><span class="mini-lbl">Ancho (cm)</span><input type="number" step="0.1" id="a_anc_${i}" class="tbl-input" value="${f.ancho}" oninput="calcularAcrilico()"></div>
+            <div><span class="mini-lbl">Alto (cm)</span><input type="number" step="0.1" id="a_alt_${i}" class="tbl-input" value="${f.alto}" oninput="calcularAcrilico()"></div>
+            <div><span class="mini-lbl">Cant.</span><input type="number" step="1" id="a_cant_${i}" class="tbl-input" value="${f.cantidad}" oninput="calcularAcrilico()"></div>
+          </div>
+          <div class="fila-res">
+            <span id="a_area_${i}">0 cm²</span>
+            <span id="a_costo_${i}">Costo: $ 0.00</span>
+            <span id="a_pu_${i}" class="pu">Unit: $ 0.00</span>
+            <span id="a_sub_${i}" class="sub">Sub: $ 0.00</span>
+          </div>
+        </div>
+      `).join("");
+    }
+
     function cambiarTab(nombre, btn) {
       document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
       document.querySelectorAll(".tab-content").forEach(c => c.classList.remove("active"));
       btn.classList.add("active");
       document.getElementById("tab-" + nombre).classList.add("active");
-      calcular(nombre);
+      if (nombre === "uv" || nombre === "textil") calcularDTF(nombre);
+      if (nombre === "bases") calcularBases();
+      if (nombre === "acrilico") calcularAcrilico();
     }
 
     function toggleIva(tipo) {
       const checked = document.getElementById(tipo + "_iva_insumos").checked;
       const factor = checked ? 1.21 : (1 / 1.21);
-      const ids = [
-        tipo + "_c", tipo + "_m", tipo + "_y", tipo + "_k",
-        tipo + "_w", tipo + "_extra", tipo + "_film_precio"
-      ];
-      if (tipo === "textil") {
-        ids.push("textil_polvo_kg");
-      }
+      const ids = [tipo + "_c", tipo + "_m", tipo + "_y", tipo + "_k", tipo + "_w", tipo + "_extra", tipo + "_film_precio"];
+      if (tipo === "textil") ids.push("textil_polvo_kg");
 
       ids.forEach(id => {
         const el = document.getElementById(id);
         const actual = parseFloat(String(el.value).replace(",", "."));
-        if (!isNaN(actual)) {
-          const nuevo = Math.round(actual * factor * 100) / 100;
-          el.value = String(nuevo);
-        }
+        if (!isNaN(actual)) el.value = String(Math.round(actual * factor * 100) / 100);
       });
-
-      calcular(tipo);
+      calcularDTF(tipo);
     }
 
-    function calcular(tipo) {
+    function calcularDTF(tipo) {
       const dolar = val("cotizacionDolar");
       const ivaChecked = document.getElementById(tipo + "_iva_insumos").checked;
-      const lblTotal = document.getElementById(tipo + "_lbl_total");
-      lblTotal.textContent = ivaChecked ? "Total Insumos (IVA 21% inc.):" : "Total Insumos:";
+      document.getElementById(tipo + "_lbl_total").textContent = ivaChecked ? "Total Insumos (IVA 21% inc.):" : "Total Insumos:";
 
-      // Los valores de las cajas ya reflejan el precio real (con o sin IVA)
       const c_ml = (val(tipo + "_c") * dolar) / 1000;
       const m_ml = (val(tipo + "_m") * dolar) / 1000;
       const y_ml = (val(tipo + "_y") * dolar) / 1000;
@@ -453,150 +620,4 @@
       } else {
         const promBlanco = (w_ml + extra_ml) / 2;
         costoBlanco = promBlanco * val("textil_ml_blanco") * metros * merma;
-        const costoPolvoG = (val("textil_polvo_kg") * dolar) / 1000;
-        costoExtra = costoPolvoG * val("textil_g_polvo") * metros * merma;
-      }
-
-      const costoTintas = costoColor + costoBlanco;
-      const total = costoFilm + costoTintas + costoExtra;
-      const ganancia = total * gananciaPct;
-      const final = total + ganancia;
-
-      document.getElementById(tipo + "_r_film").textContent = fmt(costoFilm);
-      document.getElementById(tipo + "_r_tintas").textContent = fmt(costoTintas);
-      document.getElementById(tipo + "_r_extra").textContent = fmt(costoExtra);
-      document.getElementById(tipo + "_r_total").textContent = fmt(total) + (dolar > 0 ? ` (USD ${(total/dolar).toFixed(2)})` : "");
-      document.getElementById(tipo + "_r_ganancia").textContent = fmt(ganancia);
-      document.getElementById(tipo + "_r_final").textContent = fmt(final);
-    }
-
-    function obtenerDatosPantalla() {
-      const data = {
-        tipoDolar: document.querySelector('input[name="tipoDolar"]:checked').value,
-        uv_iva_insumos: document.getElementById("uv_iva_insumos").checked,
-        textil_iva_insumos: document.getElementById("textil_iva_insumos").checked,
-        actualizado: new Date().toISOString()
-      };
-      CAMPOS.forEach(id => {
-        data[id] = document.getElementById(id).value;
-      });
-      return data;
-    }
-
-    function aplicarDatosPantalla(data) {
-      if (!data) return;
-      CAMPOS.forEach(id => {
-        if (data[id] !== undefined) document.getElementById(id).value = data[id];
-      });
-      if (data.tipoDolar) {
-        const r = document.querySelector(`input[name="tipoDolar"][value="${data.tipoDolar}"]`);
-        if (r) r.checked = true;
-      }
-      if (data.uv_iva_insumos !== undefined) {
-        document.getElementById("uv_iva_insumos").checked = Boolean(data.uv_iva_insumos);
-      }
-      if (data.textil_iva_insumos !== undefined) {
-        document.getElementById("textil_iva_insumos").checked = Boolean(data.textil_iva_insumos);
-      }
-      calcular("uv");
-      calcular("textil");
-    }
-
-    function guardarLocal(data) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-    }
-
-    function cargarLocal() {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) return;
-      try {
-        aplicarDatosPantalla(JSON.parse(raw));
-      } catch (e) {}
-    }
-
-    async function cargarDesdeNube() {
-      try {
-        const resp = await fetch(NUBE_ENDPOINT);
-        if (!resp.ok) throw new Error("Error de red");
-        const data = await resp.json();
-        if (data) {
-          aplicarDatosPantalla(data);
-          guardarLocal(data);
-          setSyncBadge("☁️ Sincronizado con Firebase", "#22c55e");
-        } else {
-          setSyncBadge("☁️ Nube lista (tocá Guardar para subir)", "#94a3b8");
-        }
-      } catch (e) {
-        setSyncBadge("📴 Sin conexión (usando copia local)", "#ef4444");
-      }
-    }
-
-    async function guardarEnNube() {
-      const data = obtenerDatosPantalla();
-      guardarLocal(data);
-      calcular("uv");
-      calcular("textil");
-
-      setSyncBadge("☁️ Guardando...", "#94a3b8");
-      try {
-        const resp = await fetch(NUBE_ENDPOINT, {
-          method: "PUT",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(data)
-        });
-        if (!resp.ok) throw new Error("Error al guardar");
-        setSyncBadge("☁️ Sincronizado con Firebase", "#22c55e");
-        mostrarToast("Guardado en la nube ✓");
-      } catch (e) {
-        setSyncBadge("⚠️ Guardado solo local (sin internet)", "#ef4444");
-        mostrarToast("Sin conexión: guardado en el equipo", "#ef4444");
-      }
-    }
-
-    async function actualizarDolar() {
-      const tipo = document.querySelector('input[name="tipoDolar"]:checked').value;
-      const estado = document.getElementById("estadoDolar");
-      estado.textContent = "Consultando cotización...";
-      estado.style.color = "#94a3b8";
-      try {
-        const resp = await fetch(`https://dolarapi.com/v1/dolares/${tipo}`);
-        const json = await resp.json();
-        document.getElementById("cotizacionDolar").value = Number(json.venta).toFixed(2);
-        estado.textContent = `Actualizado (${tipo === "blue" ? "Blue" : "Oficial"} venta)`;
-        estado.style.color = "#22c55e";
-        guardarLocal(obtenerDatosPantalla());
-        calcular("uv");
-        calcular("textil");
-      } catch (e) {
-        estado.textContent = "Sin conexión (usando último valor guardado)";
-        estado.style.color = "#ef4444";
-      }
-    }
-    function enviarWhatsApp(tipo) {
-      // Asegura que el precio esté recién calculado antes de enviar
-      calcular(tipo);
-
-      const nombreServicio = tipo === "uv" ? "DTF UV" : "DTF Textil";
-      const largoCm = document.getElementById(tipo + "_cm").value;
-      const precioFinal = document.getElementById(tipo + "_r_final").textContent;
-
-      const mensaje =
-        `¡Hola! Te paso el presupuesto de *AB Laser*:\n\n` +
-        `• *Servicio:* ${nombreServicio}\n` +
-        `• *Largo:* ${largoCm} cm\n` +
-        `• *Total:* *${precioFinal}*\n\n` +
-        `Avisame si querés que avancemos con el pedido.`;
-
-      const url = `https://wa.me/?text=${encodeURIComponent(mensaje)}`;
-      window.open(url, "_blank");
-    }
-    window.addEventListener("DOMContentLoaded", async () => {
-      cargarLocal();
-      calcular("uv");
-      calcular("textil");
-      await cargarDesdeNube();
-      actualizarDolar();
-    });
-  </script>
-</body>
-</html>
+        costoExtra = ((val("textil_
