@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>Calculadora DTF - AB Laser</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-alt: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --green: #22c55e;
+      --red: #ef4444;
+      --border: #334155;
+    }
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body {
+      margin: 0;
+      padding: 12px;
+      background: var(--bg);
+      color: var(--text);
+      max-width: 520px;
+      margin-inline: auto;
+      padding-bottom: 32px;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 12px;
+    }
+    header h1 {
+      font-size: 1.25rem;
+      margin: 0 0 2px 0;
+    }
+    header p {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin: 0;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    .card h2 {
+      font-size: 0.9rem;
+      margin: 0 0 10px 0;
+      color: #cbd5e1;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .dolar-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .radio-group {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    .radio-group label {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .dolar-input {
+      width: 100px;
+      padding: 8px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.95rem;
+      text-align: right;
+    }
+    .btn-small {
+      background: var(--card-alt);
+      color: var(--text);
+      border: none;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .estado-dolar {
+      font-size: 0.78rem;
+      margin-top: 6px;
+      color: var(--muted);
+    }
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .tab-btn {
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .field label {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .field input {
+      width: 100%;
+      padding: 9px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.95rem;
+      text-align: right;
+    }
+    .btn-primary {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 4px;
+    }
+    .btn-secondary {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: transparent;
+      color: var(--text);
+      font-size: 0.9rem;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    .res-line {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+    }
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 10px 0;
+    }
+    .res-total {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+    .res-ganancia {
+      color: var(--green);
+      font-weight: 600;
+    }
+    .res-final {
+      text-align: center;
+      background: rgba(59, 130, 246, 0.15);
+      border: 1px solid var(--accent);
+      border-radius: 10px;
+      padding: 12px;
+      margin-top: 10px;
+    }
+    .res-final .lbl { font-size: 0.8rem; color: #bfdbfe; text-transform: uppercase; }
+    .res-final .val { font-size: 1.65rem; font-weight: 800; color: #60a5fa; margin-top: 2px; }
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #16a34a;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      display: none;
+      z-index: 100;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Calculadora DTF - AB Laser</h1>
+    <p>Costos en USD convertidos a Pesos (ARS)</p>
+  </header>
+
+  <!-- DÓLAR COMPARTIDO -->
+  <div class="card">
+    <h2>Cotización Dólar (ARS)</h2>
+    <div class="dolar-row">
+      <div class="radio-group">
+        <label><input type="radio" name="tipoDolar" value="oficial" onchange="actualizarDolar()"> Oficial</label>
+        <label><input type="radio" name="tipoDolar" value="blue" checked onchange="actualizarDolar()"> Blue</label>
+      </div>
+      <input type="number" step="0.01" id="cotizacionDolar" class="dolar-input" value="1200" oninput="guardarYCalcular()" />
+      <button class="btn-small" onclick="actualizarDolar()">🔄 Actualizar</button>
+    </div>
+    <div id="estadoDolar" class="estado-dolar">Consultando cotización...</div>
+  </div>
+
+  <!-- PESTAÑAS -->
+  <div class="tabs">
+    <button class="tab-btn active" onclick="cambiarTab('uv', this)">DTF UV</button>
+    <button class="tab-btn" onclick="cambiarTab('textil', this)">DTF Textil</button>
+  </div>
+
+  <!-- TAB DTF UV -->
+  <div id="tab-uv" class="tab-content active">
+    <div class="card">
+      <h2>1. Trabajo Actual (DTF UV)</h2>
+      <div class="grid-2">
+        <div class="field"><label>Largo a imprimir (cm)</label><input type="number" step="0.1" id="uv_cm" value="100" oninput="calcular('uv')"></div>
+        <div class="field"><label>Ganancia (%)</label><input type="number" step="1" id="uv_ganancia" value="100" oninput="calcular('uv')"></div>
+        <div class="field"><label>Cobertura extra / merma (%)</label><input type="number" step="1" id="uv_merma" value="10" oninput="calcular('uv')"></div>
+      </div>
+      <button class="btn-primary" style="margin-top:12px;" onclick="calcular('uv')">⚡ CALCULAR PRECIO</button>
+    </div>
+
+    <div class="card" id="res-uv">
+      <h2>Resultados en Pesos (ARS)</h2>
+      <div class="res-line"><span>Costo Film UV:</span><span id="uv_r_film">$ 0.00</span></div>
+      <div class="res-line"><span>Costo Tintas (CMYK + W):</span><span id="uv_r_tintas">$ 0.00</span></div>
+      <div class="res-line"><span>Costo Barniz (V):</span><span id="uv_r_extra">$ 0.00</span></div>
+      <hr class="divider" />
+      <div class="res-line res-total"><span>Total Insumos:</span><span id="uv_r_total">$ 0.00</span></div>
+      <div class="res-line res-ganancia"><span>Ganancia neta:</span><span id="uv_r_ganancia">$ 0.00</span></div>
+      <div class="res-final">
+        <div class="lbl">Precio de venta sugerido</div>
+        <div class="val" id="uv_r_final">$ 0.00</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>2. Tintas UV + Barniz (USD / Litro)</h2>
+      <div class="grid-2">
+        <div class="field"><label>Cyan (C) USD</label><input type="number" step="0.01" id="uv_c" value="68"></div>
+        <div class="field"><label>Black (K) USD</label><input type="number" step="0.01" id="uv_k" value="68"></div>
+        <div class="field"><label>Magenta (M) USD</label><input type="number" step="0.01" id="uv_m" value="68"></div>
+        <div class="field"><label>Blanco (W) USD</label><input type="number" step="0.01" id="uv_w" value="68"></div>
+        <div class="field"><label>Yellow (Y) USD</label><input type="number" step="0.01" id="uv_y" value="68"></div>
+        <div class="field"><label>Barniz (V) USD</label><input type="number" step="0.01" id="uv_extra" value="68"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>3. Rollo Film A+B y Consumo</h2>
+      <div class="grid-2">
+        <div class="field"><label>Precio Rollo (USD)</label><input type="number" step="0.01" id="uv_film_precio" value="100"></div>
+        <div class="field"><label>Largo Rollo (m)</label><input type="number" step="0.1" id="uv_film_metros" value="100"></div>
+        <div class="field"><label>CMYK total (ml/m)</label><input type="number" step="0.1" id="uv_ml_color" value="8"></div>
+        <div class="field"><label>Blanco (ml/m)</label><input type="number" step="0.1" id="uv_ml_blanco" value="14"></div>
+        <div class="field"><label>Barniz (ml/m)</label><input type="number" step="0.1" id="uv_ml_extra" value="6"></div>
+      </div>
+      <button class="btn-secondary" onclick="guardarTodo()">💾 Guardar precios en el celular</button>
+    </div>
+  </div>
+
+  <!-- TAB DTF TEXTIL -->
+  <div id="tab-textil" class="tab-content">
+    <div class="card">
+      <h2>1. Trabajo Actual (DTF Textil)</h2>
+      <div class="grid-2">
+        <div class="field"><label>Largo a imprimir (cm)</label><input type="number" step="0.1" id="textil_cm" value="100" oninput="calcular('textil')"></div>
+        <div class="field"><label>Ganancia (%)</label><input type="number" step="1" id="textil_ganancia" value="100" oninput="calcular('textil')"></div>
+        <div class="field"><label>Cobertura extra / merma (%)</label><input type="number" step="1" id="textil_merma" value="10" oninput="calcular('textil')"></div>
+      </div>
+      <button class="btn-primary" style="margin-top:12px;" onclick="calcular('textil')">⚡ CALCULAR PRECIO</button>
+    </div>
+
+    <div class="card" id="res-textil">
+      <h2>Resultados en Pesos (ARS)</h2>
+      <div class="res-line"><span>Costo Film Textil:</span><span id="textil_r_film">$ 0.00</span></div>
+      <div class="res-line"><span>Costo Tintas (CMYK + W1/W2):</span><span id="textil_r_tintas">$ 0.00</span></div>
+      <div class="res-line"><span>Costo Poliamida:</span><span id="textil_r_extra">$ 0.00</span></div>
+      <hr class="divider" />
+      <div class="res-line res-total"><span>Total Insumos:</span><span id="textil_r_total">$ 0.00</span></div>
+      <div class="res-line res-ganancia"><span>Ganancia neta:</span><span id="textil_r_ganancia">$ 0.00</span></div>
+      <div class="res-final">
+        <div class="lbl">Precio de venta sugerido</div>
+        <div class="val" id="textil_r_final">$ 0.00</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>2. Tintas Textil (USD / Litro)</h2>
+      <div class="grid-2">
+        <div class="field"><label>Cyan (C) USD</label><input type="number" step="0.01" id="textil_c" value="30"></div>
+        <div class="field"><label>Black (K) USD</label><input type="number" step="0.01" id="textil_k" value="30"></div>
+        <div class="field"><label>Magenta (M) USD</label><input type="number" step="0.01" id="textil_m" value="30"></div>
+        <div class="field"><label>Blanco 1 (W1) USD</label><input type="number" step="0.01" id="textil_w" value="30"></div>
+        <div class="field"><label>Yellow (Y) USD</label><input type="number" step="0.01" id="textil_y" value="30"></div>
+        <div class="field"><label>Blanco 2 (W2) USD</label><input type="number" step="0.01" id="textil_extra" value="30"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>3. Rollo Film, Poliamida y Consumo</h2>
+      <div class="grid-2">
+        <div class="field"><label>Precio Rollo (USD)</label><input type="number" step="0.01" id="textil_film_precio" value="50"></div>
+        <div class="field"><label>Largo Rollo (m)</label><input type="number" step="0.1" id="textil_film_metros" value="100"></div>
+        <div class="field"><label>Polvo x Kg (USD)</label><input type="number" step="0.01" id="textil_polvo_kg" value="25"></div>
+        <div class="field"><label>Polvo (g/m)</label><input type="number" step="0.1" id="textil_g_polvo" value="20"></div>
+        <div class="field"><label>CMYK total (ml/m)</label><input type="number" step="0.1" id="textil_ml_color" value="8"></div>
+        <div class="field"><label>Blanco (ml/m)</label><input type="number" step="0.1" id="textil_ml_blanco" value="14"></div>
+      </div>
+      <button class="btn-secondary" onclick="guardarTodo()">💾 Guardar precios en el celular</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast">Precios guardados ✓</div>
+
+  <script>
+    const STORAGE_KEY = "ablaser_calc_dtf_v1";
+    const CAMPOS = [
+      "uv_c","uv_m","uv_y","uv_k","uv_w","uv_extra","uv_film_precio","uv_film_metros","uv_ml_color","uv_ml_blanco","uv_ml_extra","uv_cm","uv_ganancia","uv_merma",
+      "textil_c","textil_m","textil_y","textil_k","textil_w","textil_extra","textil_film_precio","textil_film_metros","textil_polvo_kg","textil_g_polvo","textil_ml_color","textil_ml_blanco","textil_cm","textil_ganancia","textil_merma",
+      "cotizacionDolar"
+    ];
+
+    function fmt(num) {
+      return "$ " + num.toLocaleString("es-AR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function val(id) {
+      const n = parseFloat(document.getElementById(id).value.replace(",", "."));
+      return isNaN(n) ? 0 : n;
+    }
+
+    function cambiarTab(nombre, btn) {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".tab-content").forEach(c => c.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById("tab-" + nombre).classList.add("active");
+      calcular(nombre);
+    }
+
+    function calcular(tipo) {
+      const dolar = val("cotizacionDolar");
+      const c_ml = (val(tipo + "_c") * dolar) / 1000;
+      const m_ml = (val(tipo + "_m") * dolar) / 1000;
+      const y_ml = (val(tipo + "_y") * dolar) / 1000;
+      const k_ml = (val(tipo + "_k") * dolar) / 1000;
+      const w_ml = (val(tipo + "_w") * dolar) / 1000;
+      const extra_ml = (val(tipo + "_extra") * dolar) / 1000;
+
+      const promColor = (c_ml + m_ml + y_ml + k_ml) / 4;
+      const filmMetros = val(tipo + "_film_metros") || 1;
+      const costoFilmM = (val(tipo + "_film_precio") * dolar) / filmMetros;
+
+      const metros = val(tipo + "_cm") / 100;
+      const merma = 1 + (val(tipo + "_merma") / 100);
+      const gananciaPct = val(tipo + "_ganancia") / 100;
+
+      const costoFilm = costoFilmM * metros * merma;
+      const costoColor = promColor * val(tipo + "_ml_color") * metros * merma;
+
+      let costoBlanco = 0, costoExtra = 0;
+      if (tipo === "uv") {
+        costoBlanco = w_ml * val("uv_ml_blanco") * metros * merma;
+        costoExtra = extra_ml * val("uv_ml_extra") * metros * merma;
+      } else {
+        const promBlanco = (w_ml + extra_ml) / 2;
+        costoBlanco = promBlanco * val("textil_ml_blanco") * metros * merma;
+        const costoPolvoG = (val("textil_polvo_kg") * dolar) / 1000;
+        costoExtra = costoPolvoG * val("textil_g_polvo") * metros * merma;
+      }
+
+      const costoTintas = costoColor + costoBlanco;
+      const total = costoFilm + costoTintas + costoExtra;
+      const ganancia = total * gananciaPct;
+      const final = total + ganancia;
+
+      document.getElementById(tipo + "_r_film").textContent = fmt(costoFilm);
+      document.getElementById(tipo + "_r_tintas").textContent = fmt(costoTintas);
+      document.getElementById(tipo + "_r_extra").textContent = fmt(costoExtra);
+      document.getElementById(tipo + "_r_total").textContent = fmt(total) + (dolar > 0 ? ` (USD ${(total/dolar).toFixed(2)})` : "");
+      document.getElementById(tipo + "_r_ganancia").textContent = fmt(ganancia);
+      document.getElementById(tipo + "_r_final").textContent = fmt(final);
+    }
+
+    function guardarTodo(silencioso = false) {
+      const data = {
+        tipoDolar: document.querySelector('input[name="tipoDolar"]:checked').value
+      };
+      CAMPOS.forEach(id => {
+        data[id] = document.getElementById(id).value;
+      });
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      calcular("uv");
+      calcular("textil");
+      if (!silencioso) {
+        const t = document.getElementById("toast");
+        t.style.display = "block";
+        setTimeout(() => t.style.display = "none", 1800);
+      }
+    }
+
+    function guardarYCalcular() {
+      guardarTodo(true);
+    }
+
+    function cargarTodo() {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        try {
+          const data = JSON.parse(raw);
+          CAMPOS.forEach(id => {
+            if (data[id] !== undefined) document.getElementById(id).value = data[id];
+          });
+          if (data.tipoDolar) {
+            const r = document.querySelector(`input[name="tipoDolar"][value="${data.tipoDolar}"]`);
+            if (r) r.checked = true;
+          }
+        } catch (e) {}
+      }
+    }
+
+    async function actualizarDolar() {
+      const tipo = document.querySelector('input[name="tipoDolar"]:checked').value;
+      const estado = document.getElementById("estadoDolar");
+      estado.textContent = "Consultando cotización...";
+      estado.style.color = "#94a3b8";
+      try {
+        const resp = await fetch(`https://dolarapi.com/v1/dolares/${tipo}`);
+        const json = await resp.json();
+        document.getElementById("cotizacionDolar").value = Number(json.venta).toFixed(2);
+        estado.textContent = `Actualizado (${tipo === "blue" ? "Blue" : "Oficial"} venta)`;
+        estado.style.color = "#22c55e";
+        guardarTodo(true);
+      } catch (e) {
+        estado.textContent = "Sin conexión (usando último valor guardado)";
+        estado.style.color = "#ef4444";
+      }
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      cargarTodo();
+      calcular("uv");
+      calcular("textil");
+      actualizarDolar();
+    });
+  </script>
+</body>
+</html>
