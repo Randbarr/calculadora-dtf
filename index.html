@@ -424,7 +424,7 @@
         <div class="field"><label>Alto placa (cm)</label><input type="number" step="0.1" id="bases_largo_placa" value="260" oninput="calcularBases()"></div>
         <div class="field"><label>Multiplicador (x)</label><input type="number" step="0.1" id="bases_multiplicador" value="2" oninput="calcularBases()"></div>
       </div>
-      <div id="bases_cm2_info" class="costo-cm2">Costo por cm² → 3 mm: $0.000 | 5 mm:$ 0.000</div>
+      <div id="bases_cm2_info" class="costo-cm2">Costo por cm² → 3 mm: $ 0.000 | 5 mm: $ 0.000</div>
     </div>
 
     <div class="card">
@@ -620,4 +620,232 @@
       } else {
         const promBlanco = (w_ml + extra_ml) / 2;
         costoBlanco = promBlanco * val("textil_ml_blanco") * metros * merma;
-        costoExtra = ((val("textil_
+        costoExtra = ((val("textil_polvo_kg") * dolar) / 1000) * val("textil_g_polvo") * metros * merma;
+      }
+
+      const costoTintas = costoColor + costoBlanco;
+      const total = costoFilm + costoTintas + costoExtra;
+      const ganancia = total * gananciaPct;
+      const final = total + ganancia;
+
+      document.getElementById(tipo + "_r_film").textContent = fmt(costoFilm);
+      document.getElementById(tipo + "_r_tintas").textContent = fmt(costoTintas);
+      document.getElementById(tipo + "_r_extra").textContent = fmt(costoExtra);
+      document.getElementById(tipo + "_r_total").textContent = fmt(total) + (dolar > 0 ? ` (USD ${(total/dolar).toFixed(2)})` : "");
+      document.getElementById(tipo + "_r_ganancia").textContent = fmt(ganancia);
+      document.getElementById(tipo + "_r_final").textContent = fmt(final);
+    }
+
+    function calcularBases() {
+      const areaPlaca = val("bases_ancho_placa") * val("bases_largo_placa");
+      const info = document.getElementById("bases_cm2_info");
+      if (areaPlaca <= 0) { info.textContent = "Ingresá medidas válidas de placa."; return; }
+
+      const mult = val("bases_multiplicador");
+      const cm2_3 = val("bases_p3") / areaPlaca;
+      const cm2_5 = val("bases_p5") / areaPlaca;
+      info.textContent = `Costo por cm² → 3 mm: $ ${cm2_3.toFixed(3)} | 5 mm: $ ${cm2_5.toFixed(3)}`;
+
+      let total = 0;
+      for (let i = 0; i < 6; i++) {
+        const anc = val(`b_anc_${i}`);
+        let alt = val(`b_alt_${i}`);
+        if (alt <= 0 && anc > 0) alt = anc;
+        const cant = Math.max(0, Math.floor(val(`b_cant_${i}`)));
+        const esp = document.getElementById(`b_esp_${i}`).value;
+
+        const area = anc * alt;
+        const costoU = area * (esp === "3mm" ? cm2_3 : cm2_5);
+        const pu = costoU * mult;
+        const sub = pu * cant;
+        total += sub;
+
+        document.getElementById(`b_area_${i}`).textContent = `${area.toLocaleString("es-AR", {maximumFractionDigits: 0})} cm²`;
+        document.getElementById(`b_costo_${i}`).textContent = `Costo: ${fmt(costoU)}`;
+        document.getElementById(`b_pu_${i}`).textContent = `Unit: ${fmt(pu)}`;
+        document.getElementById(`b_sub_${i}`).textContent = `Sub: ${fmt(sub)}`;
+      }
+      document.getElementById("bases_total").textContent = fmt(total);
+    }
+
+    function calcularAcrilico() {
+      const areaPlaca = val("acr_ancho_placa") * val("acr_largo_placa");
+      const info = document.getElementById("acr_cm2_info");
+      if (areaPlaca <= 0) { info.textContent = "Ingresá medidas válidas de plancha."; return; }
+
+      const mult = val("acr_multiplicador");
+      const cm2 = val("acr_precio") / areaPlaca;
+      info.textContent = `Costo por cm² (Acrílico Espejo): $ ${cm2.toFixed(3)}`;
+
+      let total = 0;
+      for (let i = 0; i < 6; i++) {
+        const anc = val(`a_anc_${i}`);
+        let alt = val(`a_alt_${i}`);
+        if (alt <= 0 && anc > 0) alt = anc;
+        const cant = Math.max(0, Math.floor(val(`a_cant_${i}`)));
+
+        const area = anc * alt;
+        const costoU = area * cm2;
+        const pu = costoU * mult;
+        const sub = pu * cant;
+        total += sub;
+
+        document.getElementById(`a_area_${i}`).textContent = `${area.toLocaleString("es-AR", {maximumFractionDigits: 0})} cm²`;
+        document.getElementById(`a_costo_${i}`).textContent = `Costo: ${fmt(costoU)}`;
+        document.getElementById(`a_pu_${i}`).textContent = `Unit: ${fmt(pu)}`;
+        document.getElementById(`a_sub_${i}`).textContent = `Sub: ${fmt(sub)}`;
+      }
+      document.getElementById("acr_total").textContent = fmt(total);
+    }
+
+    function enviarWhatsAppDTF(tipo) {
+      calcularDTF(tipo);
+      const nombreServicio = tipo === "uv" ? "DTF UV" : "DTF Textil";
+      const largoCm = document.getElementById(tipo + "_cm").value;
+      const precioFinal = document.getElementById(tipo + "_r_final").textContent;
+      const mensaje =
+        `¡Hola! Te paso el presupuesto de *AB Laser*:\n\n` +
+        `• *Servicio:* ${nombreServicio}\n` +
+        `• *Largo:* ${largoCm} cm\n` +
+        `• *Total:* *${precioFinal}*\n\n` +
+        `Avisame si querés que avancemos con el pedido.`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(mensaje)}`, "_blank");
+    }
+
+    function enviarWhatsAppTabla(tipo) {
+      if (tipo === "bases") calcularBases(); else calcularAcrilico();
+      const titulo = tipo === "bases" ? "Bases de Tortas (Fibrofácil)" : "Acrílico Espejo (Toppers)";
+      const total = document.getElementById(tipo === "bases" ? "bases_total" : "acr_total").textContent;
+      let detalle = "";
+      for (let i = 0; i < 6; i++) {
+        const prefix = tipo === "bases" ? "b" : "a";
+        const anc = val(`${prefix}_anc_${i}`);
+        let alt = val(`${prefix}_alt_${i}`);
+        if (alt <= 0 && anc > 0) alt = anc;
+        const cant = Math.max(0, Math.floor(val(`${prefix}_cant_${i}`)));
+        if (anc > 0 && cant > 0) {
+          const espTxt = tipo === "bases" ? ` (${document.getElementById(`b_esp_${i}`).value})` : "";
+          const subTxt = document.getElementById(`${prefix}_sub_${i}`).textContent.replace("Sub: ", "");
+          detalle += `• ${cant} u. × ${anc}x${alt} cm${espTxt}: ${subTxt}\n`;
+        }
+      }
+      const mensaje =
+        `¡Hola! Te paso el presupuesto de *AB Laser*:\n\n` +
+        `*${titulo}*\n` +
+        `${detalle}\n` +
+        `• *Total:* *${total}*\n\n` +
+        `Avisame si querés que avancemos con el pedido.`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(mensaje)}`, "_blank");
+    }
+
+    function obtenerDatosPantalla() {
+      const data = {
+        tipoDolar: document.querySelector('input[name="tipoDolar"]:checked').value,
+        uv_iva_insumos: document.getElementById("uv_iva_insumos").checked,
+        textil_iva_insumos: document.getElementById("textil_iva_insumos").checked,
+        actualizado: new Date().toISOString()
+      };
+      CAMPOS_SIMPLES.forEach(id => {
+        data[id] = document.getElementById(id).value;
+      });
+      return data;
+    }
+
+    function aplicarDatosPantalla(data) {
+      if (!data) return;
+      CAMPOS_SIMPLES.forEach(id => {
+        if (data[id] !== undefined) document.getElementById(id).value = data[id];
+      });
+      if (data.tipoDolar) {
+        const r = document.querySelector(`input[name="tipoDolar"][value="${data.tipoDolar}"]`);
+        if (r) r.checked = true;
+      }
+      if (data.uv_iva_insumos !== undefined) document.getElementById("uv_iva_insumos").checked = Boolean(data.uv_iva_insumos);
+      if (data.textil_iva_insumos !== undefined) document.getElementById("textil_iva_insumos").checked = Boolean(data.textil_iva_insumos);
+      calcularDTF("uv");
+      calcularDTF("textil");
+      calcularBases();
+      calcularAcrilico();
+    }
+
+    function guardarLocal(data) { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); }
+    function cargarLocal() {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return;
+      try { aplicarDatosPantalla(JSON.parse(raw)); } catch (e) {}
+    }
+
+    async function cargarDesdeNube() {
+      try {
+        const resp = await fetch(NUBE_ENDPOINT);
+        if (!resp.ok) throw new Error("Error de red");
+        const data = await resp.json();
+        if (data) {
+          aplicarDatosPantalla(data);
+          guardarLocal(data);
+          setSyncBadge("☁️ Sincronizado con Firebase", "#22c55e");
+        } else {
+          setSyncBadge("☁️ Nube lista (tocá Guardar para subir)", "#94a3b8");
+        }
+      } catch (e) {
+        setSyncBadge("📴 Sin conexión (usando copia local)", "#ef4444");
+      }
+    }
+
+    async function guardarEnNube() {
+      const data = obtenerDatosPantalla();
+      guardarLocal(data);
+      calcularDTF("uv");
+      calcularDTF("textil");
+      calcularBases();
+      calcularAcrilico();
+
+      setSyncBadge("☁️ Guardando...", "#94a3b8");
+      try {
+        const resp = await fetch(NUBE_ENDPOINT, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(data)
+        });
+        if (!resp.ok) throw new Error("Error al guardar");
+        setSyncBadge("☁️ Sincronizado con Firebase", "#22c55e");
+        mostrarToast("Todo guardado en la nube ✓");
+      } catch (e) {
+        setSyncBadge("⚠️ Guardado solo local (sin internet)", "#ef4444");
+        mostrarToast("Sin conexión: guardado en el equipo", "#ef4444");
+      }
+    }
+
+    async function actualizarDolar() {
+      const tipo = document.querySelector('input[name="tipoDolar"]:checked').value;
+      const estado = document.getElementById("estadoDolar");
+      estado.textContent = "Consultando cotización...";
+      estado.style.color = "#94a3b8";
+      try {
+        const resp = await fetch(`https://dolarapi.com/v1/dolares/${tipo}`);
+        const json = await resp.json();
+        document.getElementById("cotizacionDolar").value = Number(json.venta).toFixed(2);
+        estado.textContent = `Actualizado (${tipo === "blue" ? "Blue" : "Oficial"} venta)`;
+        estado.style.color = "#22c55e";
+        guardarLocal(obtenerDatosPantalla());
+        calcularDTF("uv");
+        calcularDTF("textil");
+      } catch (e) {
+        estado.textContent = "Sin conexión (usando último valor guardado)";
+        estado.style.color = "#ef4444";
+      }
+    }
+
+    window.addEventListener("DOMContentLoaded", async () => {
+      crearFilasHTML();
+      cargarLocal();
+      calcularDTF("uv");
+      calcularDTF("textil");
+      calcularBases();
+      calcularAcrilico();
+      await cargarDesdeNube();
+      actualizarDolar();
+    });
+  </script>
+</body>
+</html>
