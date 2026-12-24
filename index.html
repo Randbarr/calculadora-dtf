@@ -435,6 +435,10 @@
         <div class="lbl">Total Pedido Bases de Tortas</div>
         <div class="val" id="bases_total">$ 0.00</div>
       </div>
+      <label class="iva-check" style="width:100%; justify-content:center; margin-top:12px; padding:9px;">
+        <input type="checkbox" id="bases_sumar_acrilico" />
+        Sumar también el pedido de Acrílico Espejo (discriminado)
+      </label>
       <button class="btn-whatsapp" onclick="enviarWhatsAppTabla('bases')">📲 Enviar presupuesto por WhatsApp</button>
       <button class="btn-secondary" onclick="guardarEnNube()">☁️ Guardar y sincronizar TODO</button>
     </div>
@@ -461,6 +465,10 @@
         <div class="lbl">Total Pedido Acrílico Espejo</div>
         <div class="val" id="acr_total">$ 0.00</div>
       </div>
+      <label class="iva-check" style="width:100%; justify-content:center; margin-top:12px; padding:9px;">
+        <input type="checkbox" id="acr_sumar_bases" />
+        Sumar también el pedido de Bases de Tortas (discriminado)
+      </label>
       <button class="btn-whatsapp" onclick="enviarWhatsAppTabla('acrilico')">📲 Enviar presupuesto por WhatsApp</button>
       <button class="btn-secondary" onclick="guardarEnNube()">☁️ Guardar y sincronizar TODO</button>
     </div>
@@ -712,29 +720,63 @@
       window.open(`https://wa.me/?text=${encodeURIComponent(mensaje)}`, "_blank");
     }
 
-    function enviarWhatsAppTabla(tipo) {
-      if (tipo === "bases") calcularBases(); else calcularAcrilico();
-      const titulo = tipo === "bases" ? "Bases de Tortas (Fibrofácil)" : "Acrílico Espejo (Toppers)";
-      const total = document.getElementById(tipo === "bases" ? "bases_total" : "acr_total").textContent;
+    function armarDetalleTabla(tipo) {
+      const prefix = tipo === "bases" ? "b" : "a";
       let detalle = "";
+      let subtotal = 0;
+
       for (let i = 0; i < 6; i++) {
-        const prefix = tipo === "bases" ? "b" : "a";
         const anc = val(`${prefix}_anc_${i}`);
         let alt = val(`${prefix}_alt_${i}`);
         if (alt <= 0 && anc > 0) alt = anc;
         const cant = Math.max(0, Math.floor(val(`${prefix}_cant_${i}`)));
+
         if (anc > 0 && cant > 0) {
           const espTxt = tipo === "bases" ? ` (${document.getElementById(`b_esp_${i}`).value})` : "";
           const subTxt = document.getElementById(`${prefix}_sub_${i}`).textContent.replace("Sub: ", "");
+          // Tomar el número limpio del subtotal calculado en esa fila
+          const numSub = parseFloat(subTxt.replace(/\$/g, "").replace(/\./g, "").replace(",", ".").trim()) || 0;
+          subtotal += numSub;
           detalle += `• ${cant} u. × ${anc}x${alt} cm${espTxt}: ${subTxt}\n`;
         }
       }
-      const mensaje =
-        `¡Hola! Te paso el presupuesto de *AB Laser*:\n\n` +
-        `*${titulo}*\n` +
-        `${detalle}\n` +
-        `• *Total:* *${total}*\n\n` +
-        `Avisame si querés que avancemos con el pedido.`;
+      return { detalle, subtotal };
+    }
+
+    function enviarWhatsAppTabla(tipo) {
+      // Recalcular ambas para que siempre estén al día
+      calcularBases();
+      calcularAcrilico();
+
+      const incluirOtra = (tipo === "bases")
+        ? document.getElementById("bases_sumar_acrilico")?.checked
+        : document.getElementById("acr_sumar_bases")?.checked;
+
+      let mensaje = `¡Hola! Te paso el presupuesto de *AB Laser*:\n\n`;
+      let totalGeneral = 0;
+
+      if (!incluirOtra) {
+        // Modo normal (solo la pestaña actual)
+        const titulo = tipo === "bases" ? "Bases de Tortas (Fibrofácil)" : "Acrílico Espejo (Toppers)";
+        const res = armarDetalleTabla(tipo);
+        totalGeneral = res.subtotal;
+        mensaje += `*${titulo}*\n${res.detalle}\n• *Total:* *${fmt(totalGeneral)}*\n\n`;
+      } else {
+        // Modo combinado y discriminado (Bases + Acrílico)
+        const resBases = armarDetalleTabla("bases");
+        const resAcr = armarDetalleTabla("acrilico");
+        totalGeneral = resBases.subtotal + resAcr.subtotal;
+
+        if (resBases.detalle) {
+          mensaje += `*Bases de Tortas (Fibrofácil)*\n${resBases.detalle}_Subtotal Bases: ${fmt(resBases.subtotal)}_\n\n`;
+        }
+        if (resAcr.detalle) {
+          mensaje += `*Acrílico Espejo (Toppers)*\n${resAcr.detalle}_Subtotal Acrílico: ${fmt(resAcr.subtotal)}_\n\n`;
+        }
+        mensaje += `• *TOTAL GENERAL:* *${fmt(totalGeneral)}*\n\n`;
+      }
+
+      mensaje += `Avisame si querés que avancemos con el pedido.`;
       window.open(`https://wa.me/?text=${encodeURIComponent(mensaje)}`, "_blank");
     }
 
